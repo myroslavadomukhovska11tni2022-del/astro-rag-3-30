@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Астрономічний гід — RAG-чатбот (3.30)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Астрономічний гід</h1>
+        <p class="subtitle">RAG-асистент: зорі, планети, місії NASA та ESA</p>
+      </div>
+      <div class="badges">
+        <span class="badge">Варіант 3.30</span>
+        <span class="badge badge-muted">HTML · CSS · JS</span>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="filter-group" id="topicFilters">
+        <button class="chip active" data-topic="all">Усе</button>
+        <button class="chip" data-topic="planets">Планети</button>
+        <button class="chip" data-topic="stars">Зорі</button>
+        <button class="chip" data-topic="NASA">NASA</button>
+        <button class="chip" data-topic="ESA">ESA</button>
+      </div>
+
+      <div class="endpoint-row">
+        <label for="apiUrl">API / Gradio URL (необов'язково):</label>
+        <input
+          id="apiUrl"
+          type="url"
+          placeholder="Наприклад, https://xxxx.gradio.live/api/predict"
+        />
+      </div>
+    </section>
+
+    <main class="chat-panel">
+      <div class="quick-prompts" id="quickPrompts">
+        <button class="quick-btn" data-q="Які є групи планет у Сонячній системі?">
+          Групи планет
+        </button>
+        <button class="quick-btn" data-q="Чим відрізняються зорі класу G та M?">
+          Зорі G і M
+        </button>
+        <button class="quick-btn" data-q="Для чого призначений телескоп JWST?">
+          Місія JWST
+        </button>
+        <button class="quick-btn" data-q="Що досліджує місія ESA Juice?">
+          Місія ESA Juice
+        </button>
+      </div>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <form class="composer" id="chatForm">
+        <input
+          id="questionInput"
+          type="text"
+          placeholder="Запитай про планети, зорі або місії NASA / ESA..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="sendBtn">Надіслати</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
